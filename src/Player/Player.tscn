@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3 uid="uid://m1qxjbfamxdi"]
+
+[ext_resource type="Script" uid="uid://cof5f5e75fkh2" path="res://src/Scenes/pathFinding2dScene.gd" id="1_agxnn"]
+[ext_resource type="Script" uid="uid://bmjkms281veeq" path="res://src/Player/player.gd" id="2_0i8wv"]
+[ext_resource type="Texture2D" uid="uid://b4f13dvaps14b" path="res://assets/sprites/playerGrey_up1.png" id="3_pmw8x"]
+[ext_resource type="Texture2D" uid="uid://b3js20bk2t7x3" path="res://assets/sprites/playerGrey_up2.png" id="4_6hbv6"]
+[ext_resource type="Texture2D" uid="uid://reb71bwso1xy" path="res://assets/sprites/playerGrey_walk1.png" id="5_b1rbk"]
+[ext_resource type="Texture2D" uid="uid://wo75gium8ldt" path="res://assets/sprites/playerGrey_walk2.png" id="6_0s8gg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_juqge"]
+radius = 27.0
+height = 68.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rg0b3"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_pmw8x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6hbv6")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_b1rbk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0s8gg")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_agxnn")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+script = ExtResource("2_0i8wv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("CapsuleShape2D_juqge")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="CharacterBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_rg0b3")
+animation = &"walk"

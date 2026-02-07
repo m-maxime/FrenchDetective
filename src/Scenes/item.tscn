@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dm38fpjnl6t0x"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5705d"]
+
+[node name="Item" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_5705d")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
