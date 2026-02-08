@@ -1,16 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://dvc8gxl74loo2"]
+[gd_scene format=3 uid="uid://dvc8gxl74loo2"]
 
 [ext_resource type="PackedScene" uid="uid://m1qxjbfamxdi" path="res://src/Player/Player.tscn" id="1_2lumq"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_2lumq"]
-vertices = PackedVector2Array(1125.4297, 625, 22, 625, 22, 609, 1124.5391, 609)
+vertices = PackedVector2Array(1125.3125, 625, 22.570313, 625, 44.476563, 230.40625, 1094.6797, 163.60938)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(1134, 599, 1136, 635, 12, 635, 12, 599)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(1104, 153, 1136, 635, 12, 635, 35, 221)])
 
-[node name="Desk" type="Node2D"]
+[node name="Desk" type="Node2D" unique_id=1142700811]
 
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2076440960]
 navigation_polygon = SubResource("NavigationPolygon_2lumq")
 
-[node name="Player" parent="NavigationRegion2D" instance=ExtResource("1_2lumq")]
+[node name="Player" parent="NavigationRegion2D" unique_id=674527728 instance=ExtResource("1_2lumq")]
 position = Vector2(238, 615)

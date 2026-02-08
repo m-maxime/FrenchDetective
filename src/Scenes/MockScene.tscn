@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dts4eum71gl6v"]
+
+[ext_resource type="PackedScene" uid="uid://d31joak6r47lr" path="res://src/PacScene/PacScene.tscn" id="1_yfn7f"]
+[ext_resource type="PackedScene" uid="uid://m1qxjbfamxdi" path="res://src/Player/Player.tscn" id="2_vi6et"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_vi6et"]
+resource_local_to_scene = true
+vertices = PackedVector2Array(97.85156, 396.90625, 93.15625, 74.21094, 178.85938, 83.90625, 174.85156, 358.25, 670.6406, 392.07813, 569.6797, 348.77344, 660.35156, 106.09375, 577.6719, 106.89844)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 0, 3, 5), PackedInt32Array(6, 4, 5, 7)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(83, 63, 88, 407, 681, 402, 670, 96, 568, 97, 560, 339, 185, 348, 189, 75)])
+
+[node name="PacScene" unique_id=391435047 node_paths=PackedStringArray("player") instance=ExtResource("1_yfn7f")]
+player = NodePath("NavigationRegion2D/Player")
+
+[node name="NavigationRegion2D" parent="." index="0" unique_id=340310837]
+navigation_polygon = SubResource("NavigationPolygon_vi6et")
+
+[node name="Player" parent="NavigationRegion2D" index="0" unique_id=296789326 node_paths=PackedStringArray("pac_scene") instance=ExtResource("2_vi6et")]
+pac_scene = NodePath("../..")

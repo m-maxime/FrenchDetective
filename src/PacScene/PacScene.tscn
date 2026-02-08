@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d31joak6r47lr"]
+
+[ext_resource type="Script" uid="uid://l0g6ey5poo5h" path="res://src/PacScene/pac_scene.gd" id="1_fdtpq"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_fdtpq"]
+resource_local_to_scene = true
+vertices = PackedVector2Array(97.85156, 396.90625, 93.15625, 74.21094, 178.85938, 83.90625, 174.85156, 358.25, 670.6406, 392.07813, 569.6797, 348.77344, 660.35156, 106.09375, 577.6719, 106.89844)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 0, 3, 5), PackedInt32Array(6, 4, 5, 7)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(83, 63, 88, 407, 681, 402, 670, 96, 568, 97, 560, 339, 185, 348, 189, 75)])
+
+[node name="PacScene" type="Node2D" unique_id=391435047]
+script = ExtResource("1_fdtpq")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=340310837]
+navigation_polygon = SubResource("NavigationPolygon_fdtpq")

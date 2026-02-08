@@ -1,4 +1,11 @@
 extends CharacterBody2D
+class_name PacPlayer
+
+@export var pac_scene: PacScene:
+	set(value):
+		pac_scene = value
+		if value == null:
+			printerr("Attention : Le Player n'a pas de Scene assignée !")
 
 var movement_speed: float = 200.0
 var movement_target_position: Vector2 = Vector2(60.0,180.0)
@@ -44,3 +51,21 @@ func _update_animation():
 		$AnimatedSprite2D.play()
 	else:
 		$AnimatedSprite2D.stop()
+		
+func _process(_delta):
+	update_character_scale()
+
+func update_character_scale():
+	# Exemple : On définit une échelle mini au fond et maxi devant
+	var min_scale = 0.5
+	var max_scale = 1.2
+	var horizon_y = 200.0  # Le point le plus loin (haut)
+	var foreground_y = 800.0 # Le point le plus proche (bas)
+
+	# On calcule le ratio (0.0 à 1.0) basé sur la position Y
+	var t = remap(global_position.y, horizon_y, foreground_y, 0.0, 1.0)
+	t = clamp(t, 0.0, 1.0) # On évite que le perso devienne géant ou minuscule hors zone
+
+	# On applique l'échelle
+	var final_scale = lerp(min_scale, max_scale, t)
+	scale = Vector2(final_scale, final_scale)
